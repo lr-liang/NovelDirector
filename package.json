@@ -1,0 +1,11 @@
+{
+  "name": "ai-audio",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"pnpm --filter @ai-audio/server dev\" \"pnpm --filter @ai-audio/web dev\"",
+    "build": "pnpm --filter @ai-audio/server build & pnpm --filter @ai-audio/web build"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.0"
+  }
+}

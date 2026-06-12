@@ -1,0 +1,8 @@
+node_modules
+dist
+.env
+temp/
+*.local
+*.db
+*.db-journal
+apps/server/.env

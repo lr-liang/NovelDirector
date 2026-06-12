@@ -1,0 +1,38 @@
+:root {
+  /* Element Plus overrides — Apple dark */
+  --el-bg-color: #1c1c1e;
+  --el-bg-color-overlay: #2c2c2e;
+  --el-bg-color-page: #000;
+  --el-text-color-primary: #f5f5f7;
+  --el-text-color-regular: #d1d1d6;
+  --el-text-color-secondary: #86868b;
+  --el-text-color-placeholder: #636366;
+  --el-border-color: rgba(255, 255, 255, 0.08);
+  --el-border-color-light: rgba(255, 255, 255, 0.06);
+  --el-color-primary: #0071e3;
+  --el-color-primary-light-3: #3395ff;
+  --el-color-primary-light-5: #66afff;
+  --el-color-primary-dark-2: #005bb5;
+  --el-color-danger: #ff453a;
+  --el-color-danger-light-3: #ff7a73;
+  --el-color-success: #30d158;
+  --el-color-warning: #ffd60a;
+  --el-fill-color-blank: #2c2c2e;
+  --el-fill-color-light: #2c2c2e;
+  --el-mask-color: rgba(0, 0, 0, 0.6);
+
+  /* Loading */
+  --el-loading-spinner-color: #0071e3;
+
+  /* Table */
+  --el-table-bg-color: #1c1c1e;
+  --el-table-tr-bg-color: #1c1c1e;
+  --el-table-header-bg-color: #1c1c1e;
+  --el-table-row-hover-bg-color: #2c2c2e;
+  --el-table-border-color: rgba(255, 255, 255, 0.06);
+  --el-table-text-color: #f5f5f7;
+  --el-table-header-text-color: #86868b;
+
+  /* Tabs */
+  --el-tabs-header-height: 40px;
+}

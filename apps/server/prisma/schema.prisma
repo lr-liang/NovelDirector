@@ -1,0 +1,18 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model History {
+  id        Int      @id @default(autoincrement())
+  topic     String
+  style     String
+  voice     String
+  content   String
+  audioUrl  String?
+  createdAt DateTime @default(now())
+}
