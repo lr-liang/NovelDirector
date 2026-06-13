@@ -7,5 +7,15 @@
   },
   "devDependencies": {
     "concurrently": "^9.2.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "@nestjs/core",
+      "@prisma/client",
+      "@prisma/engines",
+      "esbuild",
+      "msedge-tts",
+      "prisma"
+    ]
   }
 }

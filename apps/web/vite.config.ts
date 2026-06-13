@@ -4,7 +4,7 @@ import vue from '@vitejs/plugin-vue'
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, '../../', '')
   const webPort = Number(env.WEB_PORT) || 8999
-  const serverPort = Number(env.PORT) || 9000
+  const serverPort = Number(env.SERVER_PORT) || 9000
 
   return {
     plugins: [vue()],

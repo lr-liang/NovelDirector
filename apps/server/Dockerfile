@@ -15,5 +15,5 @@ COPY --from=builder /app/apps/server/prisma ./prisma
 COPY --from=builder /app/apps/server/package.json ./
 COPY --from=builder /app/node_modules ./node_modules
 COPY --from=builder /app/apps/server/node_modules ./app_node_modules 2>/dev/null || true
-EXPOSE 3000
+EXPOSE 9000
 CMD ["node", "dist/main.js"]

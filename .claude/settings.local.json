@@ -2,7 +2,9 @@
   "permissions": {
     "allow": [
       "Bash(pnpm install *)",
-      "Bash(pnpm view *)"
+      "Bash(pnpm view *)",
+      "Bash(timeout 10 pnpm dev)",
+      "Bash(timeout 8 pnpm dev)"
     ]
   }
 }
