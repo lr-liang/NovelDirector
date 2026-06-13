@@ -31,15 +31,15 @@ export class MiMoTTSProvider implements TTSProvider {
       { role: 'assistant', content: text },
     ]
     const response = await axios.post(
-      config.mimoApiUrl,
+      config.ttsApiUrl,
       {
-        model: 'mimo-v2.5-tts-voicedesign',
+        model: config.ttsVoiceDesignModel,
         messages,
         audio: { format },
       },
       {
         headers: {
-          'api-key': config.mimoApiKey,
+          'api-key': config.ttsApiKey,
           'Content-Type': 'application/json',
         },
       },
@@ -65,15 +65,15 @@ export class MiMoTTSProvider implements TTSProvider {
     }
     messages.push({ role: 'assistant', content: text })
     const response = await axios.post(
-      config.mimoApiUrl,
+      config.ttsApiUrl,
       {
-        model: 'mimo-v2.5-tts',
+        model: config.ttsModel,
         messages,
         audio: { format, voice: mimoVoice },
       },
       {
         headers: {
-          'api-key': config.mimoApiKey,
+          'api-key': config.ttsApiKey,
           'Content-Type': 'application/json',
         },
       },

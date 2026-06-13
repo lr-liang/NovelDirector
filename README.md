@@ -23,7 +23,7 @@ AI 文案生成 + 语音合成平台。用户输入主题，AI 自动生成文�
 | Docker | 后端（NestJS） | 9000 | http://localhost:9000 |
 
 - 开发模式下，前端页面访问 **http://localhost:8999**，Vite 会自动将 `/api` 请求代理到后端 9000 端口
-- 端口可通过 `.env` 中的 `PORT`（后端）和 `WEB_PORT`（前端）配置
+- 端口可通过 `.env` 中的 `SERVER_PORT`（后端）和 `WEB_PORT`（前端）配置
 - 后端 API 不直接提供页面，仅作为接口服务
 
 ## 功能
@@ -53,14 +53,16 @@ cp .env.example .env
 
 | 变量 | 说明 | 默认值 |
 |------|------|--------|
-| PORT | 后端端口 | 9000 |
+| SERVER_PORT | 后端端口 | 9000 |
 | WEB_PORT | 前端端口 | 8999 |
 | AI_API_KEY | AI API Key（兼容所有 OpenAI 接口的 LLM） | - |
 | AI_BASE_URL | AI 接口地址 | https://api.deepseek.com/v1 |
 | AI_MODEL | AI 模型名 | deepseek-chat |
 | TTS_PROVIDER | TTS 引擎（msedge-tts / mimo） | msedge-tts |
-| EDGE_TTS_VOICE | msedge-tts 默认语音 | zh-CN-XiaoxiaoNeural |
-| MIMO_API_KEY | MiMo TTS API Key | - |
+| TTS_API_KEY | TTS API Key | - |
+| TTS_API_URL | TTS 接口地址 | https://api.xiaomimimo.com/v1/chat/completions |
+| TTS_MODEL | TTS 模型名 | mimo-v2.5-tts |
+| TTS_VOICE_DESIGN_MODEL | TTS 语音设计模型名 | mimo-v2.5-tts-voicedesign |
 | DATABASE_URL | SQLite 数据库路径 | file:./dev.db |
 
 > **切换 AI 模型**：只需修改 `AI_API_KEY`、`AI_BASE_URL`、`AI_MODEL` 三个值，无需改代码。支持 DeepSeek、MiMo、OpenAI、OpenRouter、通义千问、Kimi 等所有兼容 OpenAI 接口的 LLM。
@@ -68,11 +70,8 @@ cp .env.example .env
 ## 启动
 
 ```bash
-# 初始化数据库
-cd apps/server && npx prisma migrate dev
-
-# 启动前后端
-pnpm dev
+pnpm install   # 安装依赖，自动生成 Prisma Client 并初始化数据库
+pnpm dev       # 启动前后端
 ```
 
 开发模式访问 http://localhost:8999（Vite 热更新，API 代理到后端 9000）。

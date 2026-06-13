@@ -9,7 +9,7 @@ export class AiService {
     return llm.generateText(prompt, style, voiceStyle)
   }
 
-  async *streamText(prompt: string, style: string): AsyncGenerator<string> {
-    yield* llm.streamText(prompt, style)
+  async *streamText(prompt: string, style: string, voiceStyle?: string): AsyncGenerator<string> {
+    yield* llm.streamText(prompt, style, voiceStyle)
   }
 }
