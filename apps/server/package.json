@@ -3,7 +3,7 @@
   "version": "0.2.0",
   "type": "module",
   "scripts": {
-    "postinstall": "prisma generate && prisma migrate dev --name init || true",
+    "postinstall": "prisma generate && DATABASE_URL=\"file:./dev.db\" prisma migrate dev --name init || true",
     "dev": "tsx watch src/main.ts",
     "build": "tsc",
     "start": "node dist/main.js",
